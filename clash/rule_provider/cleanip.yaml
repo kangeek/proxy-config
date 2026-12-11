@@ -8,6 +8,7 @@ payload:
   - GEOSITE,anthropic
   - GEOSITE,openai
   - GEOSITE,cursor
+  - GEOSITE,google-gemini
   - GEOSITE,notion
   - GEOSITE,perplexity
   - DOMAIN,perplexity-ai.cloudflareaccess.com

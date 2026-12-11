@@ -159,11 +159,10 @@ proxy-providers:
 proxy-groups:
   - name: DEFAULT
     type: fallback
-    proxies: [DEFAULT-amy, DEFAULT-tag]
+    proxies: [DEFAULT-tag, DEFAULT-amy]
   - name: TRAFFIC
-    type: url-test
-    filter: "(香港|日本|台湾|新加坡)高速"
-    use: [lxy]
+    type: fallback
+    proxies: [TRAFFIC-lxy, DEFAULT-tag]
   - name: NETSKOPE
     type: select
     proxies: [DEFAULT-tag, CLEANIP]
@@ -187,6 +186,10 @@ proxy-groups:
     type: select
     filter: "(新加坡|印尼-棉兰|印尼-雅加达|马来西亚家宽)"
     use: [tag]
+  - name: TRAFFIC-lxy
+    type: select
+    filter: "(美国高速|英国伦敦)"
+    use: [lxy]
   - name: 📶 amy
     type: url-test
     use: [amy]
@@ -246,8 +249,8 @@ rule-providers:
 # geosites: https://github.com/v2fly/domain-list-community/tree/master/data
 rules:
   # - GEOSITE,category-ads-all,REJECT
-  - RULE-SET,cleanip,CLEANIP
   - RULE-SET,traffic,TRAFFIC
+  - RULE-SET,cleanip,CLEANIP
   - RULE-SET,america,AMERICA
   - RULE-SET,gaming,GAMING
   - RULE-SET,netskope,NETSKOPE
